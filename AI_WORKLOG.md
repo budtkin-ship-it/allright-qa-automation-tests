@@ -20,23 +20,21 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 > - Configure HTML reporting, failure screenshots, traces, and sensible local/CI execution settings.
 > - Configure data-test as the test ID attribute.
 >
-> Create AGENTS.md defining our engineering standards:
+> Create AGENTS.md defining engineering standards:
 >
 > - Page Object Model and separation of responsibilities.
-> - User-facing locators first, verified against the actual DOM. Stable test IDs when appropriate.
+> - User-facing locators first, verified against the actual DOM.
 > - DRY, test isolation, strict typing, and maintainability.
-> - Native Playwright fixtures, hooks, parameterization, auto-waiting, and web-first assertions.
-> - Appropriate use of hard and soft assertions.
+> - Native Playwright fixtures, auto-waiting, and web-first assertions.
+> - Appropriate hard and soft assertions.
 > - Independent API test data and reliable cleanup.
 > - No arbitrary waits, duplicated configuration, unnecessary dependencies, or overengineering.
 >
-> Create AI_WORKLOG.md and record this actual prompt. Document only genuine agent mistakes and corrections during subsequent iterations.
+> Create AI_WORKLOG.md to document the actual AI-assisted development process.
 >
 > Install dependencies and Chromium. Validate TypeScript and Playwright configuration.
 >
-> Do not implement test scenarios or CI workflows yet. Do not create unnecessary placeholder files, commit, or push.
->
-> Report the resulting file structure, architectural decisions, validation results, and any issues.
+> Do not implement test scenarios or CI workflows yet.
 
 ### SauceDemo Login
 
@@ -53,12 +51,21 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 > Verify locators against the actual DOM, prioritizing user-facing locators. Apply POM, DRY, strict typing, centralized credentials and test data, test isolation, and web-first assertions. Use fixtures and hooks only where justified.
 >
 > Verify successful navigation and meaningful error messages in negative scenarios.
+
+### Page Object Architecture
+
+> Read AGENTS.md and refactor the catalog implementation according to our agreed Page Object architecture.
 >
-> Run typecheck and all login tests. Record the actual prompt and any genuine agent mistakes in AI_WORKLOG.md.
->
-> Do not implement other features, add unnecessary abstractions or dependencies, commit, or push.
->
-> Report the implementation and validation results.
+> - All Page Object locators must be private readonly.
+> - InventoryPage exposes getTitle(), getProducts(), and getProduct(index).
+> - getProduct(index) returns an object containing locators scoped to the corresponding product container: name, description, image, price, and addToCart.
+> - Do not expose public locator fields.
+> - Do not introduce a separate ProductCard component or unnecessary abstractions.
+> - All expect assertions belong exclusively in test specs.
+> - Page Objects encapsulate locator definitions and reusable UI interactions.
+> - Specs own expected values, assertions, and scenario logic.
+> - Apply these principles consistently to LoginPage and InventoryPage.
+> - Preserve existing test coverage and prioritize readability, simplicity, and maintainability.
 
 ## Identified AI Mistakes
 
@@ -79,3 +86,15 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 - **Issue:** Successful login is verified only by checking the URL.
 - **Detection:** During code review, I noticed that the URL alone does not confirm that the inventory page loaded correctly.
 - **Fix:** The valid-credentials test asserts the inventory URL and the visible, DOM-verified `Products` title through the shared `InventoryPage` fixture. Typecheck and all three login tests passed.
+
+### Issue #4 — Public Page Object locators
+
+- **Issue:** `InventoryPage` exposed locators through public `readonly` properties.
+- **Detection:** Manual code review.
+- **Fix:** `InventoryPage` keeps its title and product locator fields `private readonly` and exposes locators through `getTitle()`, `getProducts()`, and `getProduct(index)`. `LoginPage` follows the same pattern with `getError()`. `npm run typecheck` and all four UI tests passed against SauceDemo in Chromium.
+
+### Issue #5 — Assertions inside Page Component Object
+
+- **Issue:** `ProductCard` contained `expect` assertions, mixing data retrieval with test validation.
+- **Detection:** Manual architectural review.
+- **Fix:** Removed `ProductCard` and its file. `catalog.spec.ts` owns all catalog assertions and uses native locator matchers and `expect.poll()` for image loading. `npm run typecheck` and all four UI tests passed against SauceDemo in Chromium.

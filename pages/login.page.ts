@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import type { Credentials } from '../types/credentials.types';
 
 export class LoginPage {
@@ -24,11 +24,7 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  async expectErrorVisible(): Promise<void> {
-    await expect(this.error).toBeVisible();
-  }
-
-  async expectErrorText(expectedError: string): Promise<void> {
-    await expect(this.error).toHaveText(expectedError);
+  getError(): Locator {
+    return this.error;
   }
 }
