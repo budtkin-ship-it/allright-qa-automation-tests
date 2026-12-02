@@ -25,3 +25,10 @@
 - Give each API test its own data. Track resources created by that test and clean them up through fixture teardown or `try`/`finally`, including after partial setup or assertion failures. Clean up only test-owned resources and surface unexpected cleanup failures.
 - Keep TypeScript strict. Type fixtures and data at their boundaries, and validate external payloads before relying on their shape. Avoid `any` and unchecked casts.
 - Prefer clear names and small, readable specs. Reuse repeated setup and interactions while keeping expected behavior visible. Prefer native Playwright and Node capabilities and keep dependencies minimal.
+
+## Security
+
+- Never commit real credentials, API keys, tokens, or other secrets. Use environment variables and GitHub Actions Secrets for sensitive configuration. Public demo credentials may be stored in test data.
+- Exclude local environment files, authentication state, and generated test artifacts from Git. Avoid exposing sensitive data in logs, screenshots, traces, or reports.
+- Use HTTPS for non-local targets and keep TLS verification enabled. Grant CI only the permissions each job needs.
+- Check dependencies for known vulnerabilities with `npm audit`.
