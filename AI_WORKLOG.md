@@ -49,6 +49,14 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 >
 > Run typecheck and the relevant tests, then review the code against `AGENTS.md`. Report the changes and actual results. Avoid unrelated changes.
 
+### API Structure — Key Prompts
+
+> Use Playwright's native `APIRequestContext` for Restful Booker tests. Do not introduce API client classes. Keep API scenarios independent and put each scenario's assertions in its spec.
+>
+> Use one test-scoped `booking` fixture to authenticate, generate unique booking data, create the booking, and clean it up automatically. Validate the returned token and booking ID at runtime.
+>
+> Centralize `/auth` and `/booking` in `config/api-endpoints.ts`. Build dynamic booking URLs locally in the spec or fixture. Keep the `Booking` type in `types/booking.types.ts`.
+
 ### Requirements & Test Quality Audit
 
 **Purpose:** Verify test quality and compliance with assignment requirements.
