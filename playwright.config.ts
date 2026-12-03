@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env';
 
 export default defineConfig({
+  timeout: 30_000,
+  expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: env.isCI,
   retries: env.isCI ? 2 : 0,

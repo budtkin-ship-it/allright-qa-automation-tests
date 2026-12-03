@@ -11,8 +11,20 @@ function readBaseUrl(name: string, defaultValue: string): string {
   const value = process.env[name] ?? defaultValue;
   const url = URL.parse(value);
 
-  if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
+  if (!url) {
     throw new Error(`${name} must be a valid HTTP or HTTPS URL.`);
+  }
+
+  const isHttp = url.protocol === 'http:';
+  const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if (url.protocol !== 'https:' && !(isHttp && isLocalHost)) {
+    throw new Error(isHttp
+      ? `${name} must use HTTPS unless the host is localhost, 127.0.0.1, or ::1.`
+      : `${name} must be a valid HTTP or HTTPS URL.`);
+  }
+
+  if (url.username || url.password) {
+    throw new Error(`${name} must not contain a username or password.`);
   }
 
   return value;

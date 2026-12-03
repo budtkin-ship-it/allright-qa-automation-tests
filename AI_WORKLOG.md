@@ -2,7 +2,7 @@
 
 ## AI Tools and Workflow
 
-I define the requirements and provide technical guidance. ChatGPT turns my instructions into concise, context-aware prompts for Codex, which implements the changes and runs the tests.
+I define the requirements and provide technical guidance. ChatGPT turns my instructions into concise, context-aware prompts for Codex, which implements the changes and runs the tests. I then review Codex's results, approve the changes or request further revisions if needed. Once the implementation is approved, I create a commit using GitHub Desktop.
 
 ## Agent Instructions
 
@@ -36,36 +36,102 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 >
 > Do not implement test scenarios or CI workflows yet.
 
-### SauceDemo Login
+### UI Feature Implementation
 
-> Read AGENTS.md and follow the existing project configuration.
+> Implement `FEATURE_NAME` as one UI feature per iteration. Read `AGENTS.md` and inspect the existing project architecture. Before implementation, check other accessible project repositories for the same feature or reusable patterns. Inspect the live application DOM and verify locators.
 >
-> Implement only the SauceDemo login feature:
+> Create the `PAGE_OBJECT_NAME` Page Object and the UI spec at `tests/ui/SPEC_NAME.spec.ts`.
 >
-> - Successful login with standard_user.
-> - Login with an incorrect password.
-> - Login with empty credentials.
+> - Follow POM, encapsulation, and Separation of Concerns. Keep locator fields private readonly and reusable UI interactions in Page Objects. Keep assertions and scenario logic in specs.
+> - Prefer user-facing locators. Use stable test IDs when appropriate and scope locators to the relevant container.
+> - Reuse existing fixtures, centralized test data, and reusable types where appropriate. Apply strict TypeScript, DRY, KISS, and test isolation.
+> - Cover positive and meaningful negative scenarios where appropriate. Do not invent artificial negative cases.
 >
-> Create LoginPage and tests/ui/login.spec.ts.
->
-> Verify locators against the actual DOM, prioritizing user-facing locators. Apply POM, DRY, strict typing, centralized credentials and test data, test isolation, and web-first assertions. Use fixtures and hooks only where justified.
->
-> Verify successful navigation and meaningful error messages in negative scenarios.
+> Run typecheck and the relevant tests, then review the code against `AGENTS.md`. Report the changes and actual results. Avoid unrelated changes.
 
-### Page Object Architecture
+### Requirements & Test Quality Audit
 
-> Read AGENTS.md and refactor the catalog implementation according to our agreed Page Object architecture.
+**Purpose:** Verify test quality and compliance with assignment requirements.
+
+> Read `AGENTS.md` and the original assignment. Audit all existing UI and API tests.
 >
-> - All Page Object locators must be private readonly.
-> - InventoryPage exposes getTitle(), getProducts(), and getProduct(index).
-> - getProduct(index) returns an object containing locators scoped to the corresponding product container: name, description, image, price, and addToCart.
-> - Do not expose public locator fields.
-> - Do not introduce a separate ProductCard component or unnecessary abstractions.
-> - All expect assertions belong exclusively in test specs.
-> - Page Objects encapsulate locator definitions and reusable UI interactions.
-> - Specs own expected values, assertions, and scenario logic.
-> - Apply these principles consistently to LoginPage and InventoryPage.
-> - Preserve existing test coverage and prioritize readability, simplicity, and maintainability.
+> Check:
+>
+> - Required positive, negative and boundary coverage.
+> - Meaningful business assertions.
+> - POM usage and separation of test logic from Page Objects.
+> - User-facing, stable, DOM-verified and scoped locators.
+> - Web-first assertions, hard/soft assertions and native auto-waiting.
+> - Test isolation, independence and parallel execution.
+> - Native Playwright fixtures and APIRequestContext.
+> - Independent API test data and reliable cleanup.
+> - Appropriate data-driven testing and parameterization.
+> - Bug reports for confirmed defects.
+>
+> Verify that tests cover actual requirements without unnecessary scenarios or redundant assertions.
+>
+> Run typecheck and the relevant existing test suites. Perform a code review and report findings with exact file references.
+>
+> Read-only audit. Do not modify files or add tests. Wait for approval.
+
+### Architecture & Refactoring Audit
+
+**Purpose:** Ensure simple, maintainable and consistent project architecture.
+
+> Read `AGENTS.md` and inspect the entire project structure.
+>
+> Review:
+>
+> - POM, Separation of Concerns and encapsulation.
+> - DRY, KISS, YAGNI and no overengineering.
+> - Strict TypeScript and type safety. No unjustified `any`.
+> - Centralized configuration, environment variables and base URLs.
+> - Centralized shared test data and reusable types.
+> - Native and custom typed fixtures where justified.
+> - Appropriate hooks and test setup.
+> - Duplicated code, unnecessary abstractions and misplaced responsibilities.
+> - Naming, file organization and dependency necessity.
+>
+> Check whether shared logic belongs in Page Objects, fixtures, config, types or test-data. Keep scenario-specific data local.
+>
+> Compare the implementation with established Playwright and TypeScript best practices.
+>
+> Recommend only changes with a clear maintenance benefit. Identify exact files and explain why each change is justified.
+>
+> Read-only investigation. Do not modify files. Wait for approval.
+
+### Security, Configuration & Delivery Audit
+
+**Purpose:** Verify project security, execution configuration and delivery readiness.
+
+> Read `AGENTS.md` and inspect project configuration, environment files, GitHub Actions and documentation.
+>
+> Check:
+>
+> - Environment variable validation and `.env.example`.
+> - HTTPS for remote targets and protection of credentials and secrets.
+> - `.gitignore` and sensitive data in logs, screenshots, traces and reports.
+> - Playwright timeouts: test 30s, expect 10s, action/navigation defaults.
+> - Retries, workers, reporters and failure artifacts.
+> - HTML Report, screenshots and traces on failure.
+> - GitHub Actions execution on push and CI report artifacts.
+> - Minimum dependencies and `npm audit`.
+> - README execution instructions, coverage and documented limitations.
+> - AGENTS.md engineering rules.
+> - AI_WORKLOG.md: genuine prompts, actual agent mistakes and verified corrections only.
+> - Bug reports with reproducible steps, expected and actual results.
+>
+> Also verify our development workflow:
+>
+> - One feature per implementation iteration.
+> - Typecheck and relevant tests after every iteration.
+> - Code review after every iteration.
+> - No unrelated changes or unnecessary functionality.
+> - Commits and publishing through GitHub Desktop.
+>
+> Compare configuration and security practices with official documentation. Report gaps and prioritized recommendations.
+>
+> Read-only audit. Do not modify files, install dependencies, commit or push. Wait for approval.
 
 ## Identified AI Mistakes
 
