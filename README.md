@@ -6,7 +6,7 @@ Use Node.js 22.1 or later and npm. Run commands from the repository root.
 
 Each suite generates an HTML report in `playwright-report/`. Run `npm run report` after the suite finishes to view it.
 
-### Run All Tests (Recommended)
+### Run All Tests
 
 `npm test` runs both projects and requires access to [SauceDemo](https://www.saucedemo.com) and the configured Restful Booker API.
 
@@ -63,10 +63,20 @@ npm run report
 
 ## Out of Scope
 
-### UI Tests
+**UI Tests**
 
 - UI coverage is limited to Chromium and the standard SauceDemo user. Other browsers, user roles, and device profiles are outside the current suite.
 - High-to-low price sorting, checkout cancellation, and checkout validation beyond the documented cases are outside the current suite.
+
+**API Tests**
+
+- Coverage is limited to the Authentication and Booking scenarios listed above. Other API endpoints and resources are outside the current suite.
+- Performance and load testing are outside the current suite.
+
+**GitHub Actions**
+
+- The workflow runs automatically on push, as required by the assignment. Manual (`workflow_dispatch`) and automatic pull request (`pull_request`) triggers are outside the current workflow configuration.
+- Visitors can inspect existing runs. Signed-in users with repository read access can download available artifacts. Public read access alone grants no permission to start new runs. [GitHub artifact access](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 
 ## Bug Reports
 
