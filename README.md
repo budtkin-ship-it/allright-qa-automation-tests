@@ -2,7 +2,11 @@
 
 ## How to Run
 
-Use Node.js 22.1 or later and npm. From the repository root:
+Use Node.js 22.1 or later and npm. Run commands from the repository root.
+
+### UI Tests
+
+The suite requires network access to [SauceDemo](https://www.saucedemo.com).
 
 ```sh
 npm ci
@@ -11,10 +15,6 @@ npm run typecheck
 npm run test:ui
 npm run report
 ```
-
-The UI suite runs against [SauceDemo](https://www.saucedemo.com) in Chromium. Each run generates an HTML report in `playwright-report/`. Run `npm run report` after the suite finishes, even if a test fails. Playwright saves screenshots and traces for failed tests. The whitespace-only checkout regression currently fails because of the defect documented below.
-
-### Run a spec or a single test
 
 ```sh
 # Run the login spec
@@ -30,42 +30,50 @@ npx playwright test cart.spec.ts --headed
 npx playwright test sorting.spec.ts --grep "Sort product names Z to A" --headed
 ```
 
+### API Tests
+
+The suite requires network access to the configured Restful Booker API.
+
+```sh
+npm ci
+npm run typecheck
+npm run test:api
+npx playwright test tests/api/booking.spec.ts --project=api
+```
+
 ## Test Coverage
 
-### Login
+### UI Tests
 
-- **Positive:** The standard user signs in and reaches the inventory.
-- **Negative:** Incorrect passwords and empty credentials are rejected.
+- **Login — Positive:** The standard user signs in and reaches the inventory.
+- **Login — Negative:** Incorrect passwords and empty credentials are rejected.
+- **Catalog — Positive:** Six products display names, descriptions, loaded images, positive prices, and Add to cart buttons.
+- **Sorting — Positive:** Verify default A–Z name order, then switch to Z–A. Verify low-to-high price order, including duplicate prices.
+- **Cart — Positive:** Add two products and verify cart details. Remove one product and verify the other remains.
+- **Checkout — Positive:** Complete an order and verify the product, subtotal, tax, total, and confirmation.
+- **Checkout — Negative:** Verify the required-field errors for omitted first name, last name, and postal code.
+- **Checkout — Negative:** Whitespace-only entries should be rejected. The test currently fails because checkout accepts them.
 
-### Catalog
+### API Tests
 
-- **Positive:** Six products display names, descriptions, loaded images, positive prices, and Add to cart buttons.
-
-### Sorting
-
-- **Positive:** Verify default A–Z name order, then switch to Z–A. Verify low-to-high price order, including duplicate prices.
-
-### Cart
-
-- **Positive:** Add two products and verify cart details. Remove one product and verify the other remains.
-
-### Checkout
-
-- **Positive:** Complete an order and verify the product, subtotal, tax, total, and confirmation.
-- **Negative:** Verify the required-field errors for omitted first name, last name, and postal code.
-- **Regression:** Whitespace-only entries should be rejected. The test currently fails because checkout accepts them.
+- **Authentication — Positive:** Authenticate with valid credentials and verify the token.
+- **Authentication — Negative:** Reject invalid credentials.
+- **Booking — Positive:** Create a booking, retrieve it, and verify the stored details.
+- **Booking — Positive:** Update an existing booking and verify the changes persist.
+- **Booking — Positive:** Delete an existing booking and verify a subsequent GET returns HTTP 404.
+- **Booking — Negative:** Retrieve a non-existent booking and verify HTTP 404.
+- **Booking — Negative:** Reject an unauthenticated booking update and verify the original data remains unchanged.
 
 ## Out of Scope
+
+### UI Tests
 
 - UI coverage is limited to Chromium and the standard SauceDemo user. Other browsers, user roles, and device profiles are outside the current suite.
 - High-to-low price sorting, checkout cancellation, and checkout validation beyond the documented cases are outside the current suite.
 
-
 ## Bug Reports
 
 ### Checkout accepts spaces in all required fields
-
-**Related automated test:** `Reject whitespace-only checkout information` (`tests/ui/checkout.spec.ts`)
 
 **Steps to reproduce**
 
@@ -77,3 +85,5 @@ npx playwright test sorting.spec.ts --grep "Sort product names Z to A" --headed
 **Expected result:** Checkout rejects whitespace-only entries, displays a validation error, and stays on **Checkout: Your Information**.
 
 **Actual result:** Checkout accepts whitespace-only entries and proceeds to **Checkout: Overview**.
+
+**Related automated test:** `Reject whitespace-only checkout information` (`tests/ui/checkout.spec.ts`)
