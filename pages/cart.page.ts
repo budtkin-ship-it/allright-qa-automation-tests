@@ -4,9 +4,15 @@ const productNameTestId = 'inventory-item-name';
 
 export class CartPage {
   private readonly items: Locator;
+  private readonly checkoutButton: Locator;
 
   constructor(private readonly page: Page) {
     this.items = page.getByTestId('cart-list').getByTestId('inventory-item');
+    this.checkoutButton = page.getByRole('button', { name: 'Checkout', exact: true });
+  }
+
+  async proceedToCheckout(): Promise<void> {
+    await this.checkoutButton.click();
   }
 
   getItems(): Locator {
