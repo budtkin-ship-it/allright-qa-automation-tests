@@ -4,41 +4,38 @@
 
 Use Node.js 22.1 or later and npm. Run commands from the repository root.
 
-### UI Tests
+Each suite generates an HTML report in `playwright-report/`. Run `npm run report` after the suite finishes to view it.
 
-The suite requires network access to [SauceDemo](https://www.saucedemo.com).
+### Run All Tests (Recommended)
+
+`npm test` runs both projects and requires access to [SauceDemo](https://www.saucedemo.com) and the configured Restful Booker API.
 
 ```sh
 npm ci
 npx playwright install chromium
 npm run typecheck
+npm test
+npm run report
+```
+
+### Run UI Tests
+
+```sh
+npm ci
+npx playwright install chromium
 npm run test:ui
 npm run report
 ```
 
-```sh
-# Run the login spec
-npx playwright test login.spec.ts
+### Run API Tests
 
-# Run one login test by title
-npx playwright test login.spec.ts --grep "Login with valid credentials"
-
-# Run the cart spec with the browser visible
-npx playwright test cart.spec.ts --headed
-
-# Run one sorting test with the browser visible
-npx playwright test sorting.spec.ts --grep "Sort product names Z to A" --headed
-```
-
-### API Tests
-
-The suite requires network access to the configured Restful Booker API.
+API tests run without Chromium.
 
 ```sh
 npm ci
 npm run typecheck
 npm run test:api
-npx playwright test tests/api/booking.spec.ts --project=api
+npm run report
 ```
 
 ## Test Coverage
