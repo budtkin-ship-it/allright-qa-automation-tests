@@ -5,7 +5,6 @@ import { standardCredentials } from '../../test-data/users';
 const productName = 'Sauce Labs Backpack';
 const productPrice = '$29.99';
 const checkoutInfo = { firstName: 'Jamie', lastName: 'Morgan', postalCode: '10001' };
-const softExpect = expect.configure({ soft: true });
 
 test.beforeEach(async ({ loginPage, inventoryPage, cartPage, checkoutPage, page }) => {
   await loginPage.login(standardCredentials);
@@ -28,8 +27,8 @@ test('Complete checkout successfully', async ({ checkoutPage, page }) => {
   await expect(page).toHaveURL('/checkout-step-two.html');
   await expect(checkoutPage.getOverviewTitle()).toBeVisible();
   const products = checkoutPage.getOverviewProducts();
-  await softExpect(products.name).toHaveText(productName);
-  await softExpect(products.price).toHaveText(productPrice);
+  await expect.soft(products.name).toHaveText(productName);
+  await expect.soft(products.price).toHaveText(productPrice);
 
   const { subtotal, tax, total } = checkoutPage.getTotals();
   await expect(subtotal).toHaveText('Item total: ' + productPrice);
@@ -64,4 +63,23 @@ test('Validate required checkout fields', async ({ checkoutPage, page }) => {
   await checkoutPage.continueCheckout();
   await expect(error).toHaveText('Error: Postal Code is required');
   await expect(page).toHaveURL('/checkout-step-one.html');
+});
+
+// DEFECT
+test('Reject whitespace-only checkout information', async ({ checkoutPage, page }) => {
+  const spaces = '   ';
+  await checkoutPage.fillFirstName(spaces);
+  await checkoutPage.fillLastName(spaces);
+  await checkoutPage.fillPostalCode(spaces);
+  await checkoutPage.continueCheckout();
+
+  await expect.soft(
+    page,
+    'Checkout must reject whitespace-only required fields and prevent navigation',
+  ).toHaveURL('/checkout-step-one.html');
+
+  await expect(
+    checkoutPage.getError(),
+    'A validation error must be displayed for whitespace-only input',
+  ).toBeVisible();
 });

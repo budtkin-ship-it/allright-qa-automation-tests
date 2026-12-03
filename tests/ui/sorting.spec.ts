@@ -3,7 +3,6 @@ import { test } from '../../fixtures/ui.fixture';
 import { standardCredentials } from '../../test-data/users';
 
 const expectedProductCount = 6;
-const softExpect = expect.configure({ soft: true });
 
 test.beforeEach(async ({ loginPage, inventoryPage }) => {
   await loginPage.login(standardCredentials);
@@ -20,11 +19,11 @@ test('Sort product names Z to A', async ({ inventoryPage }) => {
   const ascendingNames = [...currentNames].sort((left, right) => left.localeCompare(right, 'en'));
   const descendingNames = [...ascendingNames].reverse();
 
-  await softExpect(activeSortOption).toHaveText('Name (A to Z)');
+  await expect.soft(activeSortOption).toHaveText('Name (A to Z)');
   await expect(names).toHaveText(ascendingNames);
 
   await inventoryPage.sortProducts('za');
-  await softExpect(activeSortOption).toHaveText('Name (Z to A)');
+  await expect.soft(activeSortOption).toHaveText('Name (Z to A)');
   await expect(names).toHaveText(descendingNames);
 });
 
@@ -38,6 +37,6 @@ test('Sort product prices low to high', async ({ inventoryPage }) => {
   const expectedPrices = [...currentPrices].sort((left, right) => Number(left.slice(1)) - Number(right.slice(1)));
 
   await inventoryPage.sortProducts('lohi');
-  await softExpect(inventoryPage.getActiveSortOption()).toHaveText('Price (low to high)');
+  await expect.soft(inventoryPage.getActiveSortOption()).toHaveText('Price (low to high)');
   await expect(prices).toHaveText(expectedPrices);
 });

@@ -4,7 +4,6 @@ import { standardCredentials } from '../../test-data/users';
 
 const backpackName = 'Sauce Labs Backpack';
 const bikeLightName = 'Sauce Labs Bike Light';
-const softExpect = expect.configure({ soft: true });
 
 test.beforeEach(async ({ loginPage, inventoryPage, cartPage, page }) => {
   await loginPage.login(standardCredentials);
@@ -20,13 +19,13 @@ test.beforeEach(async ({ loginPage, inventoryPage, cartPage, page }) => {
 
 test('Add multiple products to the cart', async ({ cartPage }) => {
   const backpack = cartPage.getItem(backpackName);
-  await softExpect(backpack.quantity).toHaveText('1');
-  await softExpect(backpack.description).toHaveText(
+  await expect.soft(backpack.quantity).toHaveText('1');
+  await expect.soft(backpack.description).toHaveText(
     'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
   );
-  await softExpect(backpack.price).toHaveText('$29.99');
-  await softExpect(backpack.remove).toBeVisible();
-  await softExpect(backpack.remove).toBeEnabled();
+  await expect.soft(backpack.price).toHaveText('$29.99');
+  await expect.soft(backpack.remove).toBeVisible();
+  await expect.soft(backpack.remove).toBeEnabled();
 });
 
 test('Remove a product from the cart', async ({ cartPage }) => {

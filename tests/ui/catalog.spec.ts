@@ -4,7 +4,6 @@ import { standardCredentials } from '../../test-data/users';
 
 test('Catalog displays product details', async ({ loginPage, inventoryPage }) => {
   const expectedProductCount = 6;
-  const softExpect = expect.configure({ soft: true });
   await loginPage.login(standardCredentials);
 
   await expect(inventoryPage.getTitle()).toBeVisible();
@@ -13,26 +12,26 @@ test('Catalog displays product details', async ({ loginPage, inventoryPage }) =>
   for (let index = 0; index < expectedProductCount; index++) {
     const { name, description, image, price, addToCart } = inventoryPage.getProduct(index);
 
-    await softExpect(name).toBeVisible();
+    await expect.soft(name).toBeVisible();
     // The name must contain at least one non-space character.
-    await softExpect(name).toHaveText(/\S/);
-    await softExpect(description).toBeVisible();
+    await expect.soft(name).toHaveText(/\S/);
+    await expect.soft(description).toBeVisible();
     // The description must also contain at least one non-space character.
-    await softExpect(description).toHaveText(/\S/);
+    await expect.soft(description).toHaveText(/\S/);
 
-    await softExpect(image).toBeVisible();
+    await expect.soft(image).toBeVisible();
     // Wait until the image has loaded successfully.
-    await softExpect.poll(() =>
+    await expect.soft.poll(() =>
       image.evaluateAll(([img]) => img instanceof HTMLImageElement ? img.naturalWidth : 0)
     ).toBeGreaterThan(0);
 
-    await softExpect(price).toBeVisible();
+    await expect.soft(price).toBeVisible();
     // The price must start with a dollar sign and have exactly two decimal places.
-    await softExpect(price).toHaveText(/^\$\d+\.\d{2}$/);
+    await expect.soft(price).toHaveText(/^\$\d+\.\d{2}$/);
     // Convert the displayed price to a number and check that it is greater than zero.
     const priceText = await price.evaluateAll(([element]) => element?.textContent ?? '');
-    softExpect(Number(priceText.replace('$', ''))).toBeGreaterThan(0);
+    expect.soft(Number(priceText.replace('$', ''))).toBeGreaterThan(0);
 
-    await softExpect(addToCart).toBeVisible();
+    await expect.soft(addToCart).toBeVisible();
   }
 });
