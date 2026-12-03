@@ -66,6 +66,7 @@ test('Validate required checkout fields', async ({ checkoutPage, page }) => {
 });
 
 // DEFECT FOUND
+// Checks that required fields reject spaces alone. This is a boundary case because spaces are characters but provide no meaningful input.
 test('Reject whitespace-only checkout information', async ({ checkoutPage, page }) => {
   const spaces = '   ';
   await checkoutPage.fillFirstName(spaces);
