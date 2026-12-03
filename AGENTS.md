@@ -10,7 +10,7 @@
 - Centralize shared constants in a single module for their domain. Extract repeated interactions into reusable methods on the owning page or component object, and put setup shared by multiple specs in reusable native Playwright fixtures.
 - **AI_WORKLOG.md maintenance**
   - Preserve the existing worklog structure. Create new sections or headings only when the user explicitly requests them or a change in the official assignment requires them.
-  - Keep Key Prompts strictly curated to 2–3 significant prompts representing major implementation stages or architectural decisions. Never add every Codex prompt automatically.
+  - Keep Key Prompts strictly curated to a maximum of 4 significant prompts representing major implementation stages or architectural decisions. Never add every Codex prompt automatically.
   - Do not record routine implementation requests, minor refinements, code style instructions, comments, validation steps, or documentation updates as separate prompts. Do not create sections for individual implementation iterations.
   - Update an existing key prompt only when it needs a meaningful correction. Add or replace a key prompt only when the user explicitly requests it or a genuinely significant new milestone justifies it.
   - Preserve the existing Identified AI Mistakes entries. Document only genuine mistakes with verified Issue / Detection / Fix details.

@@ -49,7 +49,7 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 >
 > Run typecheck and the relevant tests, then review the code against `AGENTS.md`. Report the changes and actual results. Avoid unrelated changes.
 
-### API Structure — Key Prompts
+### API Structure
 
 > Use Playwright's native `APIRequestContext` for Restful Booker tests. Do not introduce API client classes. Keep API scenarios independent and put each scenario's assertions in its spec.
 >
@@ -57,89 +57,21 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 >
 > Centralize `/auth` and `/booking` in `config/api-endpoints.ts`. Build dynamic booking URLs locally in the spec or fixture. Keep the `Booking` type in `types/booking.types.ts`.
 
-### Requirements & Test Quality Audit
+### Requirements, Architecture & Security Audit
 
-**Purpose:** Verify test quality and compliance with assignment requirements.
-
-> Read `AGENTS.md` and the original assignment. Audit all existing UI and API tests.
+> Review the project against the original assignment and AGENTS.md.
 >
-> Check:
+> Verify:
 >
-> - Required positive, negative and boundary coverage.
-> - Meaningful business assertions.
-> - POM usage and separation of test logic from Page Objects.
-> - User-facing, stable, DOM-verified and scoped locators.
-> - Web-first assertions, hard/soft assertions and native auto-waiting.
-> - Test isolation, independence and parallel execution.
-> - Native Playwright fixtures and APIRequestContext.
-> - Independent API test data and reliable cleanup.
-> - Appropriate data-driven testing and parameterization.
-> - Bug reports for confirmed defects.
+> - UI/API coverage, assertions, locators, POM, fixtures, isolation and test independence.
+> - Architecture, strict TypeScript, configuration, test data and code quality.
+> - Environment variables, secrets, HTTPS, dependencies and Git security.
+> - GitHub Actions push workflow, test execution and HTML report artifacts.
+> - README completeness and reproducible bug reports.
 >
-> Verify that tests cover actual requirements without unnecessary scenarios or redundant assertions.
+> Run typecheck and relevant tests. Perform a code review and report only actionable findings with exact file references.
 >
-> Run typecheck and the relevant existing test suites. Perform a code review and report findings with exact file references.
->
-> Read-only audit. Do not modify files or add tests. Wait for approval.
-
-### Architecture & Refactoring Audit
-
-**Purpose:** Ensure simple, maintainable and consistent project architecture.
-
-> Read `AGENTS.md` and inspect the entire project structure.
->
-> Review:
->
-> - POM, Separation of Concerns and encapsulation.
-> - DRY, KISS, YAGNI and no overengineering.
-> - Strict TypeScript and type safety. No unjustified `any`.
-> - Centralized configuration, environment variables and base URLs.
-> - Centralized shared test data and reusable types.
-> - Native and custom typed fixtures where justified.
-> - Appropriate hooks and test setup.
-> - Duplicated code, unnecessary abstractions and misplaced responsibilities.
-> - Naming, file organization and dependency necessity.
->
-> Check whether shared logic belongs in Page Objects, fixtures, config, types or test-data. Keep scenario-specific data local.
->
-> Compare the implementation with established Playwright and TypeScript best practices.
->
-> Recommend only changes with a clear maintenance benefit. Identify exact files and explain why each change is justified.
->
-> Read-only investigation. Do not modify files. Wait for approval.
-
-### Security, Configuration & Delivery Audit
-
-**Purpose:** Verify project security, execution configuration and delivery readiness.
-
-> Read `AGENTS.md` and inspect project configuration, environment files, GitHub Actions and documentation.
->
-> Check:
->
-> - Environment variable validation and `.env.example`.
-> - HTTPS for remote targets and protection of credentials and secrets.
-> - `.gitignore` and sensitive data in logs, screenshots, traces and reports.
-> - Playwright timeouts: test 30s, expect 10s, action/navigation defaults.
-> - Retries, workers, reporters and failure artifacts.
-> - HTML Report, screenshots and traces on failure.
-> - GitHub Actions execution on push and CI report artifacts.
-> - Minimum dependencies and `npm audit`.
-> - README execution instructions, coverage and documented limitations.
-> - AGENTS.md engineering rules.
-> - AI_WORKLOG.md: genuine prompts, actual agent mistakes and verified corrections only.
-> - Bug reports with reproducible steps, expected and actual results.
->
-> Also verify our development workflow:
->
-> - One feature per implementation iteration.
-> - Typecheck and relevant tests after every iteration.
-> - Code review after every iteration.
-> - No unrelated changes or unnecessary functionality.
-> - Commits and publishing through GitHub Desktop.
->
-> Compare configuration and security practices with official documentation. Report gaps and prioritized recommendations.
->
-> Read-only audit. Do not modify files, install dependencies, commit or push. Wait for approval.
+> Do not introduce unnecessary changes or functionality.
 
 ## Identified AI Mistakes
 
