@@ -65,7 +65,7 @@ test('Validate required checkout fields', async ({ checkoutPage, page }) => {
   await expect(page).toHaveURL('/checkout-step-one.html');
 });
 
-// DEFECT
+// DEFECT FOUND
 test('Reject whitespace-only checkout information', async ({ checkoutPage, page }) => {
   const spaces = '   ';
   await checkoutPage.fillFirstName(spaces);
