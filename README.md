@@ -2,41 +2,73 @@
 
 ## How to Run
 
-Use Node.js 22.1 or later and npm. Run commands from the repository root.
+Use Node.js 22.1 or later and npm. Run all commands from the repository root.
 
-Each suite generates an HTML report in `playwright-report/`. Run `npm run report` after the suite finishes to view it.
+The tests require network access to [SauceDemo](https://www.saucedemo.com) and the [Restful Booker API](https://restful-booker.herokuapp.com/apidoc).
 
-### Run All Tests
+### Setup
 
-`npm test` runs both projects and requires access to [SauceDemo](https://www.saucedemo.com) and the configured Restful Booker API.
+After cloning the repository, install dependencies:
 
-```sh
+```
 npm ci
+```
+
+For UI tests or the full suite, install Chromium:
+
+```
 npx playwright install chromium
-npm run typecheck
+```
+
+API tests do not require Chromium.
+
+### Run Tests
+
+Choose the suite you want to execute:
+
+**All tests (UI + API)**
+
+```
 npm test
-npm run report
 ```
 
-### Run UI Tests
+**UI tests only**
 
-```sh
-npm ci
-npx playwright install chromium
+```
 npm run test:ui
-npm run report
 ```
 
-### Run API Tests
+**API tests only**
 
-API tests run without Chromium.
-
-```sh
-npm ci
-npm run typecheck
+```
 npm run test:api
+```
+
+### TypeScript Check
+
+```
+npm run typecheck
+```
+
+### View HTML Report
+
+After a test run, Playwright generates an HTML report in `playwright-report/`.
+
+Open the report with:
+
+```
 npm run report
 ```
+
+### View CI Report
+
+Every push triggers the GitHub Actions workflow.
+
+1. Open the repository's [Actions tab](https://github.com/budtkin-ship-it/allright-qa-automation-tests/actions).
+2. Select a Playwright workflow run.
+3. Download `playwright-report` from the **Artifacts** section.
+
+A GitHub account with repository read access is required to download artifacts.
 
 ## Test Coverage
 
@@ -49,7 +81,7 @@ npm run report
 - **Cart — Positive:** Add two products and verify cart details. Remove one product and verify the other remains.
 - **Checkout — Positive:** Complete an order and verify the product, subtotal, tax, total, and confirmation.
 - **Checkout — Negative:** Verify the required-field errors for omitted first name, last name, and postal code.
-- **Checkout — Negative:** Whitespace-only entries should be rejected. The test currently fails because checkout accepts them.
+- **Checkout — Boundary:** Whitespace-only entries should be rejected. The test currently fails because checkout accepts them.
 
 ### API Tests
 
@@ -75,8 +107,7 @@ npm run report
 
 **GitHub Actions**
 
-- The workflow runs automatically on push, as required by the assignment. Manual (`workflow_dispatch`) and automatic pull request (`pull_request`) triggers are outside the current workflow configuration.
-- Visitors can inspect existing runs. Signed-in users with repository read access can download available artifacts. Public read access alone grants no permission to start new runs. [GitHub artifact access](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
+- The workflow runs automatically on `push` only. Manual (`workflow_dispatch`) and pull request (`pull_request`) triggers are not configured.
 
 ## Bug Reports
 
