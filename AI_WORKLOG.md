@@ -15,7 +15,7 @@ Follow the repository’s engineering standards in [AGENTS.md](./AGENTS.md).
 > Initialize the All Right QA automation framework in the current repository.
 >
 > - Use npm, strict TypeScript, and native Playwright Test for UI and API testing.
-> - Configure separate UI and API projects with centralized base URLs: [https://www.saucedemo.com](https://www.saucedemo.com) and [https://restful-booker.herokuapp.com](https://restful-booker.herokuapp.com).
+> - Configure separate UI and API projects with centralized base URLs: [https://www.saucedemo.com](https://www.saucedemo.com) and   [https://restful-booker.herokuapp.com](https://restful-booker.herokuapp.com).
 > - Centralize configuration and environment variables. Include .env.example and .gitignore.
 > - Configure HTML reporting, failure screenshots, traces, and sensible local/CI execution settings.
 > - Configure data-test as the test ID attribute.

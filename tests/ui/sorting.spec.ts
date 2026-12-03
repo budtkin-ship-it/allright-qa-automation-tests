@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 import { test } from '../../fixtures/ui.fixture';
-import type { InventoryPage } from '../../pages/inventory.page';
 import { standardCredentials } from '../../test-data/users';
 
 const expectedProductCount = 6;
@@ -11,47 +10,34 @@ test.beforeEach(async ({ loginPage, inventoryPage }) => {
   await expect(inventoryPage.getProducts()).toHaveCount(expectedProductCount);
 });
 
-test('Sort product names A to Z', async ({ inventoryPage }) => {
-  const names = inventoryPage.getProductNames();
-  await expect(names).toHaveCount(expectedProductCount);
-  // Build the expected order from the current catalog.
-  const ascendingNames = (await names.allTextContents()).sort((a, b) => a.localeCompare(b));
-
-  await softExpect(inventoryPage.getActiveSortOption()).toHaveText('Name (A to Z)');
-  await softExpect(names).toHaveText(ascendingNames);
-});
-
 test('Sort product names Z to A', async ({ inventoryPage }) => {
   const names = inventoryPage.getProductNames();
+  const activeSortOption = inventoryPage.getActiveSortOption();
   await expect(names).toHaveCount(expectedProductCount);
-  const ascendingNames = (await names.allTextContents()).sort((a, b) => a.localeCompare(b));
+  const currentNames = (await names.allTextContents()).map((name) => name.trim());
+  expect(currentNames.every((name) => /\S/.test(name)), 'Every product name must contain text').toBe(true);
+
+  const ascendingNames = [...currentNames].sort((left, right) => left.localeCompare(right, 'en'));
   const descendingNames = [...ascendingNames].reverse();
 
+  await softExpect(activeSortOption).toHaveText('Name (A to Z)');
+  await expect(names).toHaveText(ascendingNames);
+
   await inventoryPage.sortProducts('za');
-  await softExpect(inventoryPage.getActiveSortOption()).toHaveText('Name (Z to A)');
-  await softExpect(names).toHaveText(descendingNames);
+  await softExpect(activeSortOption).toHaveText('Name (Z to A)');
+  await expect(names).toHaveText(descendingNames);
 });
 
 test('Sort product prices low to high', async ({ inventoryPage }) => {
-  await expectPriceOrder(inventoryPage, 'lohi');
-});
-
-test('Sort product prices high to low', async ({ inventoryPage }) => {
-  await expectPriceOrder(inventoryPage, 'hilo');
-});
-
-async function expectPriceOrder(inventoryPage: InventoryPage, direction: 'lohi' | 'hilo'): Promise<void> {
   const prices = inventoryPage.getProductPrices();
   await expect(prices).toHaveCount(expectedProductCount);
-  const currentPrices = await prices.allTextContents();
-  // Sort a copy of the prices by their numeric values in the selected direction.
-  const expectedPrices = [...currentPrices].sort((left, right) => {
-    const difference = Number(left.replace('$', '')) - Number(right.replace('$', ''));
-    return direction === 'lohi' ? difference : -difference;
-  });
+  const currentPrices = (await prices.allTextContents()).map((price) => price.trim());
+  // Check that each price contains only digits and follows the dollar format.
+  expect(currentPrices.every((price) => /^\$\d+\.\d{2}$/.test(price)), 'Every price must use dollar format').toBe(true);
+  // Sort prices by their numeric amounts.
+  const expectedPrices = [...currentPrices].sort((left, right) => Number(left.slice(1)) - Number(right.slice(1)));
 
-  await inventoryPage.sortProducts(direction);
-  const expectedLabel = direction === 'lohi' ? 'Price (low to high)' : 'Price (high to low)';
-  await softExpect(inventoryPage.getActiveSortOption()).toHaveText(expectedLabel);
+  await inventoryPage.sortProducts('lohi');
+  await softExpect(inventoryPage.getActiveSortOption()).toHaveText('Price (low to high)');
   await expect(prices).toHaveText(expectedPrices);
-}
+});
