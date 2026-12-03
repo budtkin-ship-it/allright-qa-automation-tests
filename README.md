@@ -65,6 +65,8 @@ npx playwright test sorting.spec.ts --grep "Sort product names Z to A" --headed
 
 ### Checkout accepts spaces in all required fields
 
+**Related automated test:** `Reject whitespace-only checkout information` (`tests/ui/checkout.spec.ts`)
+
 **Steps to reproduce**
 
 1. Sign in to SauceDemo as `standard_user`.
@@ -72,6 +74,6 @@ npx playwright test sorting.spec.ts --grep "Sort product names Z to A" --headed
 3. Enter three spaces in each required field: **First Name**, **Last Name**, and **Zip/Postal Code**.
 4. Click **Continue**.
 
-**Expected result:** Checkout rejects the whitespace-only entries and stays on **Checkout: Your Information**.
+**Expected result:** Checkout rejects whitespace-only entries, displays a validation error, and stays on **Checkout: Your Information**.
 
-**Actual result:** Checkout accepts the entries and opens **Checkout: Overview**.
+**Actual result:** Checkout accepts whitespace-only entries and proceeds to **Checkout: Overview**.
